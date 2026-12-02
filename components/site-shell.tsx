@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { type KeyboardEvent, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -27,6 +27,17 @@ const serviceNavLinks = services.map((service) => ({
         : "Automation & Marketing",
   description: service.summary,
 }));
+
+function closeDisclosureOnEscape(event: KeyboardEvent<HTMLDetailsElement>) {
+  const disclosure = event.currentTarget;
+  if (event.key !== "Escape" || !disclosure.open) {
+    return;
+  }
+
+  event.preventDefault();
+  disclosure.open = false;
+  disclosure.querySelector("summary")?.focus();
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -58,7 +69,7 @@ export function SiteHeader() {
           </Link>
 
           <div className="hidden items-center gap-7 lg:flex">
-            <details ref={servicesMenuRef} className="nav-services relative">
+            <details ref={servicesMenuRef} className="nav-services relative" onKeyDown={closeDisclosureOnEscape}>
               <summary className="nav-services-trigger">
                 <span>Services</span>
                 <span className="nav-services-caret" aria-hidden="true" />
@@ -103,7 +114,7 @@ export function SiteHeader() {
               </Link>
             </div>
 
-            <details ref={mobileMenuRef} className="menu-shell relative lg:hidden">
+            <details ref={mobileMenuRef} className="menu-shell relative lg:hidden" onKeyDown={closeDisclosureOnEscape}>
               <summary className="menu-summary" aria-label="Open navigation menu">
                 <span className="menu-burger" aria-hidden="true">
                   <span />
