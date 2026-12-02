@@ -50,11 +50,28 @@ export function IntakeForm() {
 
         <form
           className="grid gap-5"
+          onInput={(event) => {
+            const field = event.target;
+            if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+              field.setCustomValidity("");
+            }
+          }}
           onSubmit={(event) => {
             event.preventDefault();
+            const form = event.currentTarget;
+            const requiredTextFields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+              'input[type="text"][required], textarea[required]',
+            );
+            const blankField = Array.from(requiredTextFields).find((field) => !field.value.trim());
+            if (blankField) {
+              setStatusMessage("");
+              blankField.setCustomValidity("Please enter text in this field.");
+              blankField.reportValidity();
+              return;
+            }
+
             setIsSubmitting(true);
             setStatusMessage(`Opening your email app for ${company.email}…`);
-            const form = event.currentTarget;
             window.location.href = buildMailtoUrl(new FormData(form));
             setTimeout(() => {
               setIsSubmitting(false);
