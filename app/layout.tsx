@@ -86,7 +86,7 @@ export default function RootLayout({
         <div className="site-bg" />
         <div className="relative flex min-h-full flex-col">
           <SiteHeader />
-          <main id="main-content" className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
           <SiteFooter company={company} />
         </div>
       </body>
