@@ -40,6 +40,11 @@ export function SiteHeader() {
 
   useEffect(() => {
     closeMenus();
+
+    // Match the lg breakpoint used by the header's two menu layouts.
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    desktop.addEventListener("change", closeMenus);
+    return () => desktop.removeEventListener("change", closeMenus);
   }, [pathname]);
 
   return (
