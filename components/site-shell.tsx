@@ -46,7 +46,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 px-3 py-4 md:px-5">
       <div className="section-shell glass-nav rounded-[1.9rem] px-5 py-4">
         <div className="flex items-center justify-between gap-4">
-          <Link href="/" className="flex min-w-0 items-center" onClick={closeMenus} aria-label="Seamless VA home">
+          <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className="flex min-w-0 items-center" onClick={closeMenus} aria-label="Seamless VA home">
             <Image
               src="/seamlessva-logo.svg"
               alt="Seamless VA"
@@ -71,13 +71,13 @@ export function SiteHeader() {
                       Choose the lane that matches the current bottleneck.
                     </p>
                   </div>
-                  <Link href="/services" className="nav-services-viewall" onClick={closeMenus}>
+                  <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined} className="nav-services-viewall" onClick={closeMenus}>
                     View all
                   </Link>
                 </div>
                 <div className="nav-services-grid">
                   {serviceNavLinks.map((service) => (
-                    <Link key={service.href} href={service.href} className="nav-service-card" onClick={closeMenus}>
+                    <Link key={service.href} href={service.href} aria-current={pathname === service.href ? "page" : undefined} className="nav-service-card" onClick={closeMenus}>
                       <span className="nav-service-eyebrow">{service.eyebrow}</span>
                       <span className="nav-service-title">{service.label}</span>
                       <span className="nav-service-copy">{service.description}</span>
@@ -87,7 +87,7 @@ export function SiteHeader() {
               </div>
             </details>
             {menuLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="nav-link-pill" onClick={closeMenus}>
+              <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className="nav-link-pill" onClick={closeMenus}>
                 {link.label}
               </Link>
             ))}
@@ -119,18 +119,18 @@ export function SiteHeader() {
                     <p className="mobile-menu-label">Services</p>
                     <div className="mt-2 space-y-2">
                       {serviceNavLinks.map((service) => (
-                        <Link key={service.href} href={service.href} className="mobile-service-link" onClick={closeMenus}>
+                        <Link key={service.href} href={service.href} aria-current={pathname === service.href ? "page" : undefined} className="mobile-service-link" onClick={closeMenus}>
                           <span className="mobile-service-eyebrow">{service.eyebrow}</span>
                           <span className="mobile-service-title">{service.label}</span>
                         </Link>
                       ))}
-                      <Link href="/services" className="mobile-menu-link" onClick={closeMenus}>
+                      <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined} className="mobile-menu-link" onClick={closeMenus}>
                         All Services
                       </Link>
                     </div>
                   </div>
                   {menuLinks.map((link) => (
-                    <Link key={link.href} href={link.href} className="mobile-menu-link" onClick={closeMenus}>
+                    <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className="mobile-menu-link" onClick={closeMenus}>
                       {link.label}
                     </Link>
                   ))}
