@@ -28,7 +28,7 @@ function buildMailtoUrl(formData: FormData) {
     "",
     "What needs support:",
     details,
-  ].join("\n");
+  ].join("\n").replace(/\r\n?|\n/g, "\r\n");
 
   return `mailto:${company.email}?subject=${encodeURIComponent(subjectParts.join(" - "))}&body=${encodeURIComponent(body)}`;
 }
