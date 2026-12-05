@@ -149,7 +149,7 @@ export function IntakeForm() {
               Submitting opens your default email app with the intake details filled in.
             </p>
             <button type="submit" className="template-btn justify-center" disabled={isSubmitting}>
-              <span>{isSubmitting ? "Opening Email…" : "Send Intake"}</span>
+              <span>{isSubmitting ? "Opening draft…" : "Open email draft"}</span>
               <span className="template-btn-icon" aria-hidden="true">↗</span>
             </button>
           </div>
