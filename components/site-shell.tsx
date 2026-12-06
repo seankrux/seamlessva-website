@@ -42,6 +42,21 @@ export function SiteHeader() {
     closeMenus();
   }, [pathname]);
 
+  useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.isComposing) return;
+      const menu = [servicesMenuRef.current, mobileMenuRef.current].find(
+        (details) => details?.open && details.contains(document.activeElement)
+      );
+      if (!menu) return;
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    };
+
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, []);
+
   return (
     <header className="sticky top-0 z-50 px-3 py-4 md:px-5">
       <div className="section-shell glass-nav rounded-[1.9rem] px-5 py-4">
