@@ -16,15 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes.map((route) => ({
       url: `${company.siteUrl}${route}`,
-      lastModified: new Date(),
     })),
     ...services.map((service) => ({
       url: `${company.siteUrl}/services/${service.slug}`,
-      lastModified: new Date(),
     })),
     ...caseStudies.map((study) => ({
       url: `${company.siteUrl}/case-studies/${study.slug}`,
-      lastModified: new Date(),
     })),
   ];
 }
