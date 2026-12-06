@@ -37,10 +37,6 @@ export default function ContactPage() {
                   <span>Start Project</span>
                   <span className="template-btn-icon" aria-hidden="true">↗</span>
                 </Link>
-                <Link href="#intake-form" className="template-btn-soft">
-                  <span>Load Intake Form</span>
-                  <span className="template-btn-icon" aria-hidden="true">↗</span>
-                </Link>
               </div>
             </div>
             <HeroScene variant="contact" />
