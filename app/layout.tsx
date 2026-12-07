@@ -3,6 +3,7 @@ import { Geist, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import "./brand-overrides.css";
 import { SiteFooter, SiteHeader } from "@/components/site-shell";
+import { DEFAULT_SITE_DESCRIPTION } from "@/lib/metadata";
 import { company } from "@/lib/site-data";
 
 const displayFont = Plus_Jakarta_Sans({
@@ -29,8 +30,7 @@ export const metadata: Metadata = {
     default: "Seamless VA | Virtual Assistant & Operations Support",
     template: "%s | Seamless VA",
   },
-  description:
-    "Seamless VA helps founders and lean teams offload admin, bookkeeping, and growth operations with structured virtual assistant support.",
+  description: DEFAULT_SITE_DESCRIPTION,
   applicationName: company.name,
   authors: [{ name: company.name }],
   creator: company.name,
