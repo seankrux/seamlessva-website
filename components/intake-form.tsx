@@ -52,10 +52,16 @@ export function IntakeForm() {
           className="grid gap-5"
           onSubmit={(event) => {
             event.preventDefault();
+            const form = event.currentTarget;
+            const formData = new FormData(form);
+            if (!String(formData.get("details") ?? "").trim()) {
+              setStatusMessage("Describe the support you need before opening your email draft.");
+              form.querySelector<HTMLTextAreaElement>('textarea[name="details"]')?.focus();
+              return;
+            }
             setIsSubmitting(true);
             setStatusMessage(`Opening your email app for ${company.email}…`);
-            const form = event.currentTarget;
-            window.location.href = buildMailtoUrl(new FormData(form));
+            window.location.href = buildMailtoUrl(formData);
             setTimeout(() => {
               setIsSubmitting(false);
             }, 800);
