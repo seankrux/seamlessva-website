@@ -104,7 +104,7 @@ export function SiteHeader() {
             </div>
 
             <details ref={mobileMenuRef} className="menu-shell relative lg:hidden">
-              <summary className="menu-summary" aria-label="Open navigation menu">
+              <summary className="menu-summary" aria-label="Navigation menu">
                 <span className="menu-burger" aria-hidden="true">
                   <span />
                   <span />
