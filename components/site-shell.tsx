@@ -42,6 +42,18 @@ export function SiteHeader() {
     closeMenus();
   }, [pathname]);
 
+  useEffect(() => {
+    const closeServicesFromOutside = (event: PointerEvent) => {
+      const menu = servicesMenuRef.current;
+      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) {
+        menu.open = false;
+      }
+    };
+
+    document.addEventListener("pointerdown", closeServicesFromOutside);
+    return () => document.removeEventListener("pointerdown", closeServicesFromOutside);
+  }, []);
+
   return (
     <header className="sticky top-0 z-50 px-3 py-4 md:px-5">
       <div className="section-shell glass-nav rounded-[1.9rem] px-5 py-4">
