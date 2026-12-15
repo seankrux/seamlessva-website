@@ -69,7 +69,7 @@ export function SiteHeader() {
             />
           </Link>
 
-          <div className="hidden items-center gap-7 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
             <details ref={servicesMenuRef} className="nav-services relative">
               <summary className="nav-services-trigger">
                 <span>Services</span>
@@ -103,7 +103,7 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
-          </div>
+          </nav>
 
           <div className="flex items-center gap-2">
             <div className="hidden items-center gap-2 lg:flex">
@@ -125,7 +125,7 @@ export function SiteHeader() {
               </summary>
               <div className="mobile-menu-backdrop" aria-hidden="true" onClick={closeMenus} />
               <div className="mobile-menu-panel p-3">
-                <nav className="flex flex-col gap-1">
+                <nav aria-label="Primary" className="flex flex-col gap-1">
                   <p className="mobile-menu-label">Navigation</p>
                   <div className="mobile-menu-section">
                     <p className="mobile-menu-label">Services</p>
