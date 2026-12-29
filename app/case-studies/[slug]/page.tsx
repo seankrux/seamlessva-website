@@ -50,11 +50,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
               <p className="mt-5 max-w-[640px] text-base leading-8 text-[var(--color-slate)] md:text-lg">
                 {study.summary}
               </p>
-              <div className="check-list mt-8">
-                {study.outcomes.map((outcome) => (
-                  <div key={outcome} className="check-item">{outcome}</div>
-                ))}
-              </div>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link href="/contact#intake-form" className="template-btn">
                   <span>Start A Project</span>
@@ -73,20 +68,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
                   <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--color-brand-purple)]">
                     Results at a glance
                   </p>
-                  <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                    <div className="rounded-[1rem] bg-[rgba(99,91,255,0.08)] px-3 py-4 text-center">
-                      <strong className="block text-xl text-[var(--color-brand-purple)]">32%</strong>
-                      <span className="text-xs text-[var(--color-slate)]">less admin time</span>
-                    </div>
-                    <div className="rounded-[1rem] bg-[rgba(255,138,91,0.1)] px-3 py-4 text-center">
-                      <strong className="block text-xl text-[var(--color-brand-orange)]">45%</strong>
-                      <span className="text-xs text-[var(--color-slate)]">faster follow-up</span>
-                    </div>
-                    <div className="rounded-[1rem] bg-[rgba(99,91,255,0.08)] px-3 py-4 text-center">
-                      <strong className="block text-xl text-[var(--color-brand-purple)]">2.3x</strong>
-                      <span className="text-xs text-[var(--color-slate)]">tasks completed</span>
-                    </div>
-                  </div>
+                  <ul className="check-list mt-5">
+                    {study.outcomes.map((outcome) => (
+                      <li key={outcome} className="check-item">{outcome}</li>
+                    ))}
+                  </ul>
                 </div>
               </div>
               <div className="bezel-shell">
