@@ -14,10 +14,11 @@ export function createPageMetadata({
   path,
   title,
 }: PageMetadataOptions): Metadata {
-  const openGraphTitle = title ? `${title} | ${company.name}` : defaultTitle;
+  const pageTitle = title?.trim();
+  const openGraphTitle = pageTitle ? `${pageTitle} | ${company.name}` : defaultTitle;
 
   return {
-    title: title ? title : { absolute: defaultTitle },
+    title: pageTitle || { absolute: defaultTitle },
     description,
     alternates: {
       canonical: path,
