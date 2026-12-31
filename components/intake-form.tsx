@@ -50,6 +50,7 @@ export function IntakeForm() {
 
         <form
           className="grid gap-5"
+          onChange={() => setStatusMessage("")}
           onSubmit={(event) => {
             event.preventDefault();
             setIsSubmitting(true);
