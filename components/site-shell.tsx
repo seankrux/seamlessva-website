@@ -43,6 +43,21 @@ export function SiteHeader() {
   }, [pathname]);
 
   useEffect(() => {
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.isComposing) return;
+      const menu = [servicesMenuRef.current, mobileMenuRef.current].find(
+        (details) => details?.open && details.contains(document.activeElement)
+      );
+      if (!menu) return;
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    };
+
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, []);
+
+  useEffect(() => {
     const closeServicesFromOutside = (event: PointerEvent) => {
       const menu = servicesMenuRef.current;
       if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) {
