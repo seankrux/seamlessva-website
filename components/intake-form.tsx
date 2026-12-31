@@ -56,6 +56,7 @@ export function IntakeForm() {
               field.setCustomValidity("");
             }
           }}
+          onChange={() => setStatusMessage("")}
           onSubmit={(event) => {
             event.preventDefault();
             const form = event.currentTarget;
